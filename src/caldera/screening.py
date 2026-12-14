@@ -19,7 +19,7 @@ def build_projection_directions(
     _, n_assets = Z.shape
     norms = np.linalg.norm(Z, axis=1)
     valid = norms > NORM_EPS
-    rays = Z[valid] / norms[valid, None]
+    rays: NDArray[np.float64] = Z[valid] / norms[valid, None]
 
     if not include_ones:
         if rays.shape[0] == 0:
@@ -30,7 +30,8 @@ def build_projection_directions(
     ones = np.full((1, n_assets), 1.0 / math.sqrt(n_assets), dtype=np.float64)
     if rays.shape[0] == 0:
         return ones
-    return np.vstack((ones, rays))
+    stacked: NDArray[np.float64] = np.vstack((ones, rays))
+    return stacked
 
 
 def stahel_donoho_outlyingness(
