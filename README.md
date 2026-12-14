@@ -1,12 +1,12 @@
 # caldera: Projection Screening Keeps Singular Tyler Covariance Stable Under Synchronous Crashes
 
-Untrimmed regularized Tyler estimators break down once aligned market-wide crashes exceed $1/N$ of the estimation window, pushing out-of-sample Global Minimum Variance (GMV) variance ratios from `1.11` to `7.96–9.50` across $5\%\text{–}20\%$ crash rates on 50-asset Student-$t_3$ panels. `caldera` implements the **Projection-Screened Regularized Tyler's M-Estimator (TRTM)**, which strips aligned crashes before Tyler scatter estimation via deterministic Stahel–Donoho projection screening and cuts GMV variance ratios back to `1.06–1.33` at $c = N/T \in [0.5, 1.5]$, while failing predictably once crash contamination reaches $1 - \gamma$ (`25%` at default $\gamma = 0.75$). Live VPS risk dashboard: **https://caldera.reihanpandanarang.my.id** (CORS-enabled for `https://reihanpandanarang.my.id`).
+Untrimmed regularized Tyler estimators break down once aligned market-wide crashes exceed $1/N$ of the estimation window. On 50-asset Student-$t_3$ panels with $5\%\text{–}20\%$ crash rates, this pushes out-of-sample Global Minimum Variance (GMV) variance ratios from `1.11` to `7.96–9.50`. `caldera` implements the **Projection-Screened Regularized Tyler's M-Estimator (TRTM)**. It filters aligned crashes via deterministic Stahel–Donoho projection screening before Tyler estimation, returning GMV variance ratios to `1.06–1.33` across $c = N/T \in [0.5, 1.5]$. Once crash contamination reaches $1 - \gamma$ (`25%` at default $\gamma = 0.75$), the filter saturates and breaks predictably. Live VPS risk dashboard: **https://caldera.reihanpandanarang.my.id** (CORS-enabled for `https://reihanpandanarang.my.id`).
 
 ---
 
 ## Why untrimmed Tyler breaks at 1/N and how TRTM isolates crashes
 
-Consider a daily 60-asset cryptocurrency portfolio ($N = 60$) rebalanced over a 60-day window ($T = 60$, singular boundary $c = 1.0$) when three market-wide liquidation days occur ($\epsilon = 5\% > 1/60 \approx 1.67\%$). Because Tyler's M-estimator normalizes every return vector by its radial Mahalanobis distance, an aligned crash cluster along $-\mathbf{1}_N$ pulls the scatter matrix toward a rank-1 spike. In Chen–Wiesel–Hero (2011) plug-in shrinkage (`RTM-CWH`), aligned shocks also inflate $\operatorname{tr}(S_{\text{norm}}^2)$ and force the plug-in weight $\hat{\alpha}_0$ below $2 / [T(\epsilon^2 - 1/N)]$ toward zero at the exact moment stronger regularization is needed.
+Consider a daily 60-asset cryptocurrency portfolio ($N = 60$) rebalanced over a 60-day window ($T = 60$, singular boundary $c = 1.0$) during three market-wide liquidation days ($\epsilon = 5\% > 1/60 \approx 1.67\%$). Tyler's M-estimator normalizes each return vector by its radial Mahalanobis distance, so an aligned crash cluster along $-\mathbf{1}_N$ pulls the scatter matrix toward a rank-1 spike. In Chen–Wiesel–Hero (2011) plug-in shrinkage (`RTM-CWH`), aligned shocks also inflate $\operatorname{tr}(S_{\text{norm}}^2)$ and drive the plug-in weight $\hat{\alpha}_0$ below $2 / [T(\epsilon^2 - 1/N)]$ toward zero when regularization is needed most.
 
 TRTM breaks this failure chain in three deterministic stages (`src/caldera/estimator.py`):
 
@@ -18,7 +18,7 @@ X (T x N)
   '-- Step 3 (tyler.py) -----> Trace-normalized Cholesky Tyler (tr = N) + 3-fold GMV-CV -> D_pre R_hat D_pre
 ```
 
-On our 60-asset window, Step 1 isolates marginal volatility scales via $Q_n$ (50% breakdown point) so Step 2 operates on scale-free rays $z_s / \|z_s\|_2$. Because $O_t(Z)$ checks every sample ray plus $\mathbf{1}_N/\sqrt{N}$ in $O(T^2 N)$ operations without matrix inversion, synchronous selloffs rank above the core and drop out of $H^*$. Step 3 then applies trace normalization ($\operatorname{tr}(\hat{M}) = N$), which guarantees a unique positive-definite fixed point for every $\alpha \in (0, 1)$ even when $h_{\text{act}} < N$ (for example, $c = 1.5$).
+On our 60-asset window, Step 1 isolates marginal volatility scales via $Q_n$ (50% breakdown point). Step 2 then operates on scale-free rays $z_s / \|z_s\|_2$. It evaluates $O_t(Z)$ across every sample ray and $\mathbf{1}_N/\sqrt{N}$ in $O(T^2 N)$ operations without matrix inversion, so synchronous selloffs rank above the core and drop out of $H^*$. In Step 3, trace normalization ($\operatorname{tr}(\hat{M}) = N$) guarantees a unique positive-definite fixed point for every $\alpha \in (0, 1)$, including singular subsets where $h_{\text{act}} < N$ (for example, $c = 1.5$).
 
 ---
 
@@ -26,7 +26,7 @@ On our 60-asset window, Step 1 isolates marginal volatility scales via $Q_n$ (50
 
 ### 1. Synchronous crash resistance on heavy-tailed panels
 
-Across 6 replications per cell on 50-asset Student-$t_3$ sparse-Toeplitz panels ($\rho = 0.5$, heterogeneous marginal scales `0.02–0.06`, `research/results/breakdown_results.json`), untrimmed `GMV-Tyler` collapses immediately at $\epsilon = 0.05$, whereas `TRTM` (`gamma=0.75`) maintains GMV variance ratios near `1.0` until $\epsilon$ reaches $0.25$:
+Across 6 replications per cell on 50-asset Student-$t_3$ sparse-Toeplitz panels ($\rho = 0.5$, heterogeneous marginal scales `0.02–0.06`, `research/results/breakdown_results.json`), untrimmed `GMV-Tyler` collapses at $\epsilon = 0.05$. By contrast, `TRTM` (`gamma=0.75`) keeps GMV variance ratios within `1.047–1.386` until $\epsilon$ reaches $0.25$:
 
 | Aspect ratio $c = N/T$ | Crash rate $\epsilon$ | Untrimmed `GMV-Tyler` ratio | `TRTM` ($\gamma=0.75$) ratio | `TRTM` crash leakage | `AdaptiveGammaTRTM` ratio | `Adapt` crash leakage |
 |---:|---:|---:|---:|---:|---:|---:|
@@ -46,7 +46,7 @@ Across 6 replications per cell on 50-asset Student-$t_3$ sparse-Toeplitz panels 
 
 ### 2. Offline 60-asset cryptocurrency-like rolling benchmark
 
-On the bundled 60-asset, 160-day dense-factor + Toeplitz panel (`src/caldera/web/fixtures/summary.json`, $T = 60$ rolling window, 100 out-of-sample days, 3 injected crash episodes, 10 bps one-way transaction cost), `TRTM` records the lowest 60-day and full-sample annualized volatility across all seven estimators while trimming 15 observations per window:
+We evaluate a bundled 60-asset, 160-day dense-factor + Toeplitz panel (`src/caldera/web/fixtures/summary.json`, $T = 60$ rolling window, 100 out-of-sample days, 3 injected crash episodes, 10 bps one-way transaction cost). `TRTM` trims 15 observations per window and records the lowest annualized volatility among all seven estimators: `59.44%` over the latest 60 days (versus `59.58%` for `R-NL` and `60.43%` for `1/N`) and `59.63%` over the full out-of-sample period (versus `59.74%` for `LW-Qn`):
 
 | Estimator | Latest 60d Vol (%) | Full OOS Vol (%) | Daily Turnover (%) | Net Return (%) |
 |---|---:|---:|---:|---:|
@@ -65,13 +65,13 @@ On the bundled 60-asset, 160-day dense-factor + Toeplitz panel (`src/caldera/web
 Treat the following six regimes as operational guardrails before deploying `TRTM` in live allocation pipelines:
 
 1. **Contamination exceeding $1 - \gamma$ (`>= 25%` of the window at default `gamma=0.75`).**
-   When a 60-day window holds 15 or more crash days, aligned shocks enter $H^*$ and break Step 3: at $\epsilon = 0.30$ and $c = 1.0$, `TRTM` jumps from `1.108` to `8.851` (`21.1%` crash leakage). Monitor `/api/outlyingness` for clusters of high $O_t(Z)$ scores near the retained boundary, or test `AdaptiveGammaTRTM` (`research/adaptive_gamma.py`), which drops `gamma` down to `0.55` when scores cross the 50%-core envelope.
+   When a 60-day window holds 15 or more crash days, aligned shocks enter $H^*$ and break Step 3. At $\epsilon = 0.30$ and $c = 1.0$, `TRTM` jumps from `1.108` to `8.851` (`21.1%` crash leakage). Monitor `/api/outlyingness` for clusters of high $O_t(Z)$ scores near the retained boundary, or test `AdaptiveGammaTRTM` (`research/adaptive_gamma.py`), which lowers `gamma` down to `0.55` when scores cross the 50%-core envelope.
 2. **Borderline univariate outlyingness overlap at $\epsilon = 0.25, c = 1.0$.**
-   Even with adaptive trimming (`AdaptiveGammaTRTM`), heavy Student-$t_3$ tails inflate clean $O_t(Z)$ projections while $25\%$ one-sided crashes widen MAD along $\mathbf{1}_N$. In one of six replications at $\epsilon = 0.25, c = 1.0$, mild crash rows overlapped clean tails, pushing `AdaptiveGammaTRTM` leakage to `9.7%` and GMV ratio to `2.460` (`research/REPORT.md`).
+   Heavy Student-$t_3$ tails inflate clean $O_t(Z)$ projections while $25\%$ one-sided crashes widen MAD along $\mathbf{1}_N$. In one of six replications at $\epsilon = 0.25, c = 1.0$, mild crash rows overlapped clean tails. That overlap raised `AdaptiveGammaTRTM` leakage to `9.7%` and its GMV ratio to `2.460` (`research/REPORT.md`).
 3. **Dense one-factor panels with wide cross-asset volatility spread under `cv_space="standardized"`.**
-   When a single factor dominates correlations ($\rho = 0.6$) and marginal volatilities vary by $3\times$ (`0.02` to `0.06`), standardized correlation weights satisfy $\hat{R}^{-1}\mathbf{1}_N \propto \mathbf{1}_N$ and miss volatility-ratio factor hedging, causing cross-validation to over-shrink toward $\alpha = 0.90$. Switch to `TRTM(cv_space="covariance")` when factor hedging dominates; this trades exact diagonal scale equivariance for global scale equivariance.
+   When one factor dominates correlations ($\rho = 0.6$) and marginal volatilities span $3\times$ (`0.02` to `0.06`), standardized correlation weights satisfy $\hat{R}^{-1}\mathbf{1}_N \propto \mathbf{1}_N$ and miss volatility-ratio factor hedging. Cross-validation then over-shrinks toward $\alpha = 0.90$. Switch to `TRTM(cv_space="covariance")` when factor hedging dominates; this trades exact diagonal scale equivariance for global scale equivariance.
 4. **Subset churn inflating unconstrained daily turnover.**
-   Hard trimming `(1 - gamma) * T` observations each day changes the active subset $H^*$ even when market structure is stable, raising daily turnover in unconstrained portfolios. Set `fold_mode="contiguous"` and pass `long_only=True` in portfolio optimization (`caldera.benchmarks.evaluate.gmv_weights`) when transaction costs matter.
+   Hard trimming `(1 - gamma) * T` observations each day changes the active subset $H^*$ even under stable regimes. That churn increases daily turnover in unconstrained portfolios. Set `fold_mode="contiguous"` and pass `long_only=True` in portfolio optimization (`caldera.benchmarks.evaluate.gmv_weights`) when transaction costs matter.
 5. **Clean Gaussian or well-conditioned ($c < 0.5$) equity regimes.**
    Discarding 25% of observations when no crashes exist pays an estimation efficiency tax: on clean $t_3$ data at $c = 1.5$, fixed `TRTM(gamma=0.75)` scores `1.364` versus `1.277` for untrimmed `GMV-Tyler`.
 6. **Zero-variance, halted, or stablecoin-pegged columns.**
