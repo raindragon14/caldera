@@ -148,7 +148,6 @@ def build_web_snapshots(
     prev_w: dict[str, NDArray[np.float64] | None] = {name: None for name in estimators}
     causal_outlyingness: list[dict[str, Any]] = []
 
-    latest_trtm: TRTM | None = None
     for step in range(n_oos):
         t_idx = window + step
         train_x = returns[t_idx - window : t_idx]
@@ -157,7 +156,8 @@ def build_web_snapshots(
         for name, est in estimators.items():
             est.fit(train_x)
             cov = est.covariance_
-            assert cov is not None
+            if cov is None:
+                raise RuntimeError(f"Estimator {name} failed to produce covariance_.")
             w = gmv_weights(cov, long_only=False)
             pw = prev_w[name]
             to = 0.0 if pw is None else 0.5 * float(np.sum(np.abs(w - pw)))
@@ -171,32 +171,30 @@ def build_web_snapshots(
                 else np.full(n_assets, 1.0 / float(n_assets), dtype=np.float64)
             )
             if name == "TRTM":
-                latest_trtm = est
-                assert est.outlyingness_ is not None and est.retained_mask_ is not None
+                step_res = est.result_
+                if step_res is None:
+                    raise RuntimeError("TRTM failed to populate result_.")
                 causal_outlyingness.append(
                     {
                         "date": dates[t_idx - 1],
-                        "outlyingness": round(float(est.outlyingness_[-1]), 3),
-                        "trimmed": bool(not est.retained_mask_[-1]),
+                        "outlyingness": round(float(step_res.outlyingness_[-1]), 3),
+                        "trimmed": bool(not step_res.retained_mask_[-1]),
                     }
                 )
 
     # Also fit latest full window ending at last observation
     latest_est = TRTM().fit(returns[-window:])
-    assert (
-        latest_est.outlyingness_ is not None
-        and latest_est.retained_mask_ is not None
-        and latest_est.alpha_ is not None
-        and latest_est.condition_number_ is not None
-    )
+    latest_res = latest_est.result_
+    if latest_res is None:
+        raise RuntimeError("Latest TRTM fit failed to populate result_.")
 
     # Replace tail window entries with exact latest TRTM window scores for consistent terminal view
     tail_dates = dates[-window:]
     tail_map = {
         tail_dates[i]: {
             "date": tail_dates[i],
-            "outlyingness": round(float(latest_est.outlyingness_[i]), 3),
-            "trimmed": bool(not latest_est.retained_mask_[i]),
+            "outlyingness": round(float(latest_res.outlyingness_[i]), 3),
+            "trimmed": bool(not latest_res.retained_mask_[i]),
         }
         for i in range(window)
     }
@@ -232,8 +230,7 @@ def build_web_snapshots(
 
     latest_date = dates[-1]
     latest_utc = f"{latest_date}T00:00:00Z"
-    screened_crashes = int(np.sum(~latest_est.retained_mask_))
-    assert latest_trtm is not None
+    screened_crashes = int(np.sum(~latest_res.retained_mask_))
 
     summary_payload = {
         "version": __version__,
@@ -245,15 +242,15 @@ def build_web_snapshots(
         "trtm_60d_vol_pct": rolling_series["TRTM"][-1],
         "equal_weight_60d_vol_pct": rolling_series["1/N"][-1],
         "screened_crash_count": screened_crashes,
-        "selected_alpha_cv": round(float(latest_est.alpha_), 4),
-        "condition_number": round(float(latest_est.condition_number_), 2),
+        "selected_alpha_cv": round(float(latest_res.alpha_), 4),
+        "condition_number": round(float(latest_res.condition_number_), 2),
         "estimators": est_table,
     }
     outlyingness_payload = {
         "latest_snapshot_utc": latest_utc,
         "window": window,
         "gamma": latest_est.gamma,
-        "retained_count": int(np.sum(latest_est.retained_mask_)),
+        "retained_count": int(np.sum(latest_res.retained_mask_)),
         "trimmed_count": screened_crashes,
         "days": all_outlyingness,
     }

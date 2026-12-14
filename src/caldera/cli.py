@@ -44,20 +44,20 @@ def _cmd_fit(args: argparse.Namespace) -> int:
         cv_space=args.cv_space,
     ).fit(x_mat)
 
-    assert est.alpha_ is not None and est.condition_number_ is not None
-    assert est.retained_mask_ is not None
+    res = est.result_
+    if res is None:
+        raise RuntimeError("TRTM fit failed to produce estimation result.")
     summary = {
         "shape": list(x_mat.shape),
-        "alpha_cv": est.alpha_,
-        "condition_number": round(est.condition_number_, 4),
-        "retained_rows": int(np.sum(est.retained_mask_)),
-        "trimmed_rows": int(np.sum(~est.retained_mask_)),
+        "alpha_cv": res.alpha_,
+        "condition_number": round(res.condition_number_, 4),
+        "retained_rows": int(np.sum(res.retained_mask_)),
+        "trimmed_rows": int(np.sum(~res.retained_mask_)),
     }
     if args.output:
         out_path = Path(args.output)
         out_path.parent.mkdir(parents=True, exist_ok=True)
-        assert est.covariance_ is not None
-        np.save(out_path, est.covariance_)
+        np.save(out_path, res.covariance_)
         summary["saved_covariance"] = str(out_path)
 
     print(json.dumps(summary, indent=2))

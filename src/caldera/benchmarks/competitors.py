@@ -1,4 +1,4 @@
-"""Reference high-dimensional covariance baselines matching Table 1 of the paper."""
+"""Reference high-dimensional covariance estimator baselines."""
 
 from __future__ import annotations
 
@@ -256,17 +256,23 @@ class MRCDLight:
                 if np.array_equal(next_idx, curr_idx):
                     break
                 next_k, next_rho, next_logdet = self._regularize_subset(z_mat[next_idx])
-                curr_idx, curr_k, curr_rho, curr_logdet = next_idx, next_k, next_rho, next_logdet
                 if next_logdet >= curr_logdet - 1e-9:
-                    # Keep latest refined state if converged
-                    pass
+                    curr_idx, curr_k, curr_rho, curr_logdet = (
+                        next_idx,
+                        next_k,
+                        next_rho,
+                        next_logdet,
+                    )
+                    break
+                curr_idx, curr_k, curr_rho, curr_logdet = next_idx, next_k, next_rho, next_logdet
 
             if curr_logdet < best_logdet:
                 best_logdet = curr_logdet
                 best_k = curr_k
                 best_rho = curr_rho
 
-        assert best_k is not None
+        if best_k is None:
+            raise RuntimeError("MRCDLight failed to select a valid subset.")
         corr = scatter_to_correlation(best_k)
         cov = np.outer(scales, scales) * best_k
         cov = 0.5 * (cov + cov.T)

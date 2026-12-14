@@ -69,6 +69,8 @@ def test_cors_and_read_only_enforcement() -> None:
     resp = client.get("/api/summary", headers={"Origin": origin})
     assert resp.status_code == 200
     assert resp.headers.get("access-control-allow-origin") == origin
+    assert resp.headers.get("x-content-type-options") == "nosniff"
+    assert resp.headers.get("x-frame-options") == "DENY"
 
     post_resp = client.post("/api/summary", json={})
     assert post_resp.status_code == 405

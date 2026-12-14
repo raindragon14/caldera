@@ -120,11 +120,13 @@ function renderRollingChart(rolling, visibleSet) {
     const rel = Math.max(0, Math.min(1, (ev.clientX - rect.left - padL) / pw));
     const idx = Math.round(rel * Math.max(dates.length - 1, 0));
     draw(idx);
-    const lines = [`<strong>${dates[idx]}</strong>`];
+    const title = document.createElement("strong");
+    title.textContent = String(dates[idx]);
+    tip.replaceChildren(title);
     for (const name of names) {
-      lines.push(`${name}: ${series[name][idx].toFixed(2)}%`);
+      tip.appendChild(document.createElement("br"));
+      tip.appendChild(document.createTextNode(`${name}: ${series[name][idx].toFixed(2)}%`));
     }
-    tip.innerHTML = lines.join("<br>");
     tip.hidden = false;
     tip.style.left = `${Math.min(ev.clientX - rect.left + 12, rect.width - 170)}px`;
     tip.style.top = "10px";
@@ -189,7 +191,13 @@ function renderOutlyingnessChart(outData) {
     const d = days[idx];
     if (!d) return;
     draw(idx);
-    tip.innerHTML = `${d.date}<br>O_t(Z): ${d.outlyingness.toFixed(2)}<br>${d.trimmed ? "TRIMMED (Crash)" : "Retained H*"}`;
+    tip.replaceChildren(
+      document.createTextNode(String(d.date)),
+      document.createElement("br"),
+      document.createTextNode(`O_t(Z): ${d.outlyingness.toFixed(2)}`),
+      document.createElement("br"),
+      document.createTextNode(d.trimmed ? "TRIMMED (Crash)" : "Retained H*")
+    );
     tip.hidden = false;
     tip.style.left = `${Math.min(ev.clientX - rect.left + 12, rect.width - 150)}px`;
     tip.style.top = "8px";
@@ -221,17 +229,23 @@ async function init() {
 
   // Estimator table
   const tbody = document.getElementById("estimator-tbody");
-  tbody.innerHTML = "";
+  tbody.replaceChildren();
   for (const row of summary.estimators || []) {
     const tr = document.createElement("tr");
     if (row.estimator === "TRTM") tr.className = "highlight";
-    tr.innerHTML = `
-      <td>${row.estimator}</td>
-      <td class="num">${row.latest_60d_vol_pct.toFixed(2)}</td>
-      <td class="num">${row.full_ann_vol_pct.toFixed(2)}</td>
-      <td class="num">${row.daily_turnover_pct.toFixed(2)}</td>
-      <td class="num">${row.net_return_pct.toFixed(2)}</td>
-    `;
+    const cells = [
+      { text: String(row.estimator), num: false },
+      { text: row.latest_60d_vol_pct.toFixed(2), num: true },
+      { text: row.full_ann_vol_pct.toFixed(2), num: true },
+      { text: row.daily_turnover_pct.toFixed(2), num: true },
+      { text: row.net_return_pct.toFixed(2), num: true },
+    ];
+    for (const cell of cells) {
+      const td = document.createElement("td");
+      if (cell.num) td.className = "num";
+      td.textContent = cell.text;
+      tr.appendChild(td);
+    }
     tbody.appendChild(tr);
   }
 
@@ -241,7 +255,11 @@ async function init() {
   for (const name of Object.keys(rolling.series || {})) {
     const btn = document.createElement("button");
     btn.className = `legend-btn${visible.has(name) ? "" : " off"}`;
-    btn.innerHTML = `<i class="dot" style="background:${SERIES_COLORS[name] || "#94a3b8"}"></i>${name}`;
+    const dot = document.createElement("i");
+    dot.className = "dot";
+    dot.style.background = SERIES_COLORS[name] || "#94a3b8";
+    btn.appendChild(dot);
+    btn.appendChild(document.createTextNode(name));
     btn.onclick = () => {
       if (visible.has(name)) visible.delete(name);
       else visible.add(name);
