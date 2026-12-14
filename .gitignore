@@ -1,0 +1,21 @@
+# Working papers and private documents
+*.pdf
+
+# Python / uv environments & caches
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+dist/
+build/
+*.egg-info/
+
+# Local runtime & generated benchmark outputs
+data/live/
+tmp_bench/
+.env
+.env.*
