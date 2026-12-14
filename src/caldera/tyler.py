@@ -83,7 +83,7 @@ def scatter_to_correlation(M: NDArray[np.float64]) -> NDArray[np.float64]:
 def cwh_plugin_alpha(Z_act: NDArray[np.float64]) -> float:
     """Compute Chen-Wiesel-Hero (2011, Theorem 2) elliptical plug-in shrinkage intensity.
 
-    Follows Lemma 1 of the manuscript using the unit-trace spatial-sign matrix S_norm.
+    Uses the unit-trace spatial-sign matrix S_norm = (1/m) sum_t u_t u_t^T.
     """
     m_obs, n_assets = Z_act.shape
     if m_obs < 2 or n_assets < 3:

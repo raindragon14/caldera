@@ -2,7 +2,7 @@
 
 ## 1. Core Idea & Theoretical Edge
 
-In `AJS_TRTM_manuscript.pdf` (Theorem 4), Projection-Screened Regularized Tyler's M-Estimator (`TRTM`) guarantees a finite-sample directional breakdown bound of $\epsilon^*_{\text{dir}}(\text{TRTM}) \ge \min(1 - \gamma, 0.5)$ ($25\%$ at default $\gamma = 0.75$). Section 5 of the manuscript highlights selecting $\gamma$ adaptively from tail-outlyingness diagnostics while preserving exact diagonal scale equivariance (Proposition 3) as an open problem.
+Under finite-sample directional screening, `TRTM` guarantees a directional breakdown bound of $\epsilon^*_{\text{dir}}(\text{TRTM}) \ge \min(1 - \gamma, 0.5)$ ($25\%$ at default $\gamma = 0.75$). Selecting $\gamma$ adaptively from tail-outlyingness diagnostics while preserving exact diagonal scale equivariance remains an open problem.
 
 **Hypothesis:** A rule depending solely on sorted Stahel–Donoho outlyingness scores $O_{(1)} \le \dots \le O_{(T)}$ preserves exact diagonal scale equivariance automatically, and can push empirical breakdown resistance to $\epsilon = 30\%$ while recovering clean-market efficiency ($\gamma \to 0.90$) when no crash cluster is present.
 
