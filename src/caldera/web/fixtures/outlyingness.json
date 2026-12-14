@@ -1,0 +1,514 @@
+{
+  "latest_snapshot_utc": "2026-10-07T00:00:00Z",
+  "window": 60,
+  "gamma": 0.75,
+  "retained_count": 45,
+  "trimmed_count": 15,
+  "days": [
+    {
+      "date": "2026-06-29",
+      "outlyingness": 4.509,
+      "trimmed": false
+    },
+    {
+      "date": "2026-06-30",
+      "outlyingness": 10.071,
+      "trimmed": true
+    },
+    {
+      "date": "2026-07-01",
+      "outlyingness": 4.955,
+      "trimmed": false
+    },
+    {
+      "date": "2026-07-02",
+      "outlyingness": 12.848,
+      "trimmed": true
+    },
+    {
+      "date": "2026-07-03",
+      "outlyingness": 4.042,
+      "trimmed": false
+    },
+    {
+      "date": "2026-07-04",
+      "outlyingness": 4.558,
+      "trimmed": false
+    },
+    {
+      "date": "2026-07-05",
+      "outlyingness": 5.642,
+      "trimmed": false
+    },
+    {
+      "date": "2026-07-06",
+      "outlyingness": 5.086,
+      "trimmed": false
+    },
+    {
+      "date": "2026-07-07",
+      "outlyingness": 10.313,
+      "trimmed": true
+    },
+    {
+      "date": "2026-07-08",
+      "outlyingness": 2.627,
+      "trimmed": false
+    },
+    {
+      "date": "2026-07-09",
+      "outlyingness": 4.853,
+      "trimmed": false
+    },
+    {
+      "date": "2026-07-10",
+      "outlyingness": 3.105,
+      "trimmed": false
+    },
+    {
+      "date": "2026-07-11",
+      "outlyingness": 6.614,
+      "trimmed": true
+    },
+    {
+      "date": "2026-07-12",
+      "outlyingness": 14.412,
+      "trimmed": true
+    },
+    {
+      "date": "2026-07-13",
+      "outlyingness": 2.823,
+      "trimmed": false
+    },
+    {
+      "date": "2026-07-14",
+      "outlyingness": 4.03,
+      "trimmed": false
+    },
+    {
+      "date": "2026-07-15",
+      "outlyingness": 5.003,
+      "trimmed": false
+    },
+    {
+      "date": "2026-07-16",
+      "outlyingness": 6.623,
+      "trimmed": true
+    },
+    {
+      "date": "2026-07-17",
+      "outlyingness": 6.688,
+      "trimmed": true
+    },
+    {
+      "date": "2026-07-18",
+      "outlyingness": 2.311,
+      "trimmed": false
+    },
+    {
+      "date": "2026-07-19",
+      "outlyingness": 6.075,
+      "trimmed": false
+    },
+    {
+      "date": "2026-07-20",
+      "outlyingness": 4.76,
+      "trimmed": false
+    },
+    {
+      "date": "2026-07-21",
+      "outlyingness": 8.225,
+      "trimmed": true
+    },
+    {
+      "date": "2026-07-22",
+      "outlyingness": 5.092,
+      "trimmed": false
+    },
+    {
+      "date": "2026-07-23",
+      "outlyingness": 4.746,
+      "trimmed": false
+    },
+    {
+      "date": "2026-07-24",
+      "outlyingness": 7.51,
+      "trimmed": true
+    },
+    {
+      "date": "2026-07-25",
+      "outlyingness": 6.488,
+      "trimmed": true
+    },
+    {
+      "date": "2026-07-26",
+      "outlyingness": 5.284,
+      "trimmed": false
+    },
+    {
+      "date": "2026-07-27",
+      "outlyingness": 4.272,
+      "trimmed": false
+    },
+    {
+      "date": "2026-07-28",
+      "outlyingness": 2.488,
+      "trimmed": false
+    },
+    {
+      "date": "2026-07-29",
+      "outlyingness": 3.665,
+      "trimmed": false
+    },
+    {
+      "date": "2026-07-30",
+      "outlyingness": 9.188,
+      "trimmed": true
+    },
+    {
+      "date": "2026-07-31",
+      "outlyingness": 3.691,
+      "trimmed": false
+    },
+    {
+      "date": "2026-08-01",
+      "outlyingness": 5.51,
+      "trimmed": false
+    },
+    {
+      "date": "2026-08-02",
+      "outlyingness": 5.002,
+      "trimmed": false
+    },
+    {
+      "date": "2026-08-03",
+      "outlyingness": 7.132,
+      "trimmed": true
+    },
+    {
+      "date": "2026-08-04",
+      "outlyingness": 6.171,
+      "trimmed": false
+    },
+    {
+      "date": "2026-08-05",
+      "outlyingness": 4.063,
+      "trimmed": false
+    },
+    {
+      "date": "2026-08-06",
+      "outlyingness": 11.78,
+      "trimmed": true
+    },
+    {
+      "date": "2026-08-07",
+      "outlyingness": 7.462,
+      "trimmed": true
+    },
+    {
+      "date": "2026-08-08",
+      "outlyingness": 4.424,
+      "trimmed": false
+    },
+    {
+      "date": "2026-08-09",
+      "outlyingness": 6.256,
+      "trimmed": true
+    },
+    {
+      "date": "2026-08-10",
+      "outlyingness": 6.852,
+      "trimmed": true
+    },
+    {
+      "date": "2026-08-11",
+      "outlyingness": 4.425,
+      "trimmed": false
+    },
+    {
+      "date": "2026-08-12",
+      "outlyingness": 2.789,
+      "trimmed": false
+    },
+    {
+      "date": "2026-08-13",
+      "outlyingness": 3.264,
+      "trimmed": false
+    },
+    {
+      "date": "2026-08-14",
+      "outlyingness": 6.176,
+      "trimmed": false
+    },
+    {
+      "date": "2026-08-15",
+      "outlyingness": 8.035,
+      "trimmed": true
+    },
+    {
+      "date": "2026-08-16",
+      "outlyingness": 4.095,
+      "trimmed": false
+    },
+    {
+      "date": "2026-08-17",
+      "outlyingness": 4.043,
+      "trimmed": false
+    },
+    {
+      "date": "2026-08-18",
+      "outlyingness": 3.91,
+      "trimmed": false
+    },
+    {
+      "date": "2026-08-19",
+      "outlyingness": 4.228,
+      "trimmed": false
+    },
+    {
+      "date": "2026-08-20",
+      "outlyingness": 6.063,
+      "trimmed": false
+    },
+    {
+      "date": "2026-08-21",
+      "outlyingness": 12.461,
+      "trimmed": true
+    },
+    {
+      "date": "2026-08-22",
+      "outlyingness": 3.282,
+      "trimmed": false
+    },
+    {
+      "date": "2026-08-23",
+      "outlyingness": 3.499,
+      "trimmed": false
+    },
+    {
+      "date": "2026-08-24",
+      "outlyingness": 5.38,
+      "trimmed": false
+    },
+    {
+      "date": "2026-08-25",
+      "outlyingness": 10.393,
+      "trimmed": true
+    },
+    {
+      "date": "2026-08-26",
+      "outlyingness": 3.088,
+      "trimmed": false
+    },
+    {
+      "date": "2026-08-27",
+      "outlyingness": 7.666,
+      "trimmed": true
+    },
+    {
+      "date": "2026-08-28",
+      "outlyingness": 1.826,
+      "trimmed": false
+    },
+    {
+      "date": "2026-08-29",
+      "outlyingness": 2.874,
+      "trimmed": false
+    },
+    {
+      "date": "2026-08-30",
+      "outlyingness": 3.398,
+      "trimmed": false
+    },
+    {
+      "date": "2026-08-31",
+      "outlyingness": 6.207,
+      "trimmed": true
+    },
+    {
+      "date": "2026-09-01",
+      "outlyingness": 6.975,
+      "trimmed": true
+    },
+    {
+      "date": "2026-09-02",
+      "outlyingness": 3.196,
+      "trimmed": false
+    },
+    {
+      "date": "2026-09-03",
+      "outlyingness": 4.372,
+      "trimmed": false
+    },
+    {
+      "date": "2026-09-04",
+      "outlyingness": 4.204,
+      "trimmed": false
+    },
+    {
+      "date": "2026-09-05",
+      "outlyingness": 4.509,
+      "trimmed": false
+    },
+    {
+      "date": "2026-09-06",
+      "outlyingness": 7.307,
+      "trimmed": true
+    },
+    {
+      "date": "2026-09-07",
+      "outlyingness": 4.236,
+      "trimmed": false
+    },
+    {
+      "date": "2026-09-08",
+      "outlyingness": 4.936,
+      "trimmed": false
+    },
+    {
+      "date": "2026-09-09",
+      "outlyingness": 7.474,
+      "trimmed": true
+    },
+    {
+      "date": "2026-09-10",
+      "outlyingness": 3.772,
+      "trimmed": false
+    },
+    {
+      "date": "2026-09-11",
+      "outlyingness": 5.016,
+      "trimmed": false
+    },
+    {
+      "date": "2026-09-12",
+      "outlyingness": 2.532,
+      "trimmed": false
+    },
+    {
+      "date": "2026-09-13",
+      "outlyingness": 3.413,
+      "trimmed": false
+    },
+    {
+      "date": "2026-09-14",
+      "outlyingness": 3.791,
+      "trimmed": false
+    },
+    {
+      "date": "2026-09-15",
+      "outlyingness": 2.946,
+      "trimmed": false
+    },
+    {
+      "date": "2026-09-16",
+      "outlyingness": 3.17,
+      "trimmed": false
+    },
+    {
+      "date": "2026-09-17",
+      "outlyingness": 3.792,
+      "trimmed": false
+    },
+    {
+      "date": "2026-09-18",
+      "outlyingness": 2.492,
+      "trimmed": false
+    },
+    {
+      "date": "2026-09-19",
+      "outlyingness": 7.287,
+      "trimmed": true
+    },
+    {
+      "date": "2026-09-20",
+      "outlyingness": 4.036,
+      "trimmed": false
+    },
+    {
+      "date": "2026-09-21",
+      "outlyingness": 2.78,
+      "trimmed": false
+    },
+    {
+      "date": "2026-09-22",
+      "outlyingness": 3.429,
+      "trimmed": false
+    },
+    {
+      "date": "2026-09-23",
+      "outlyingness": 4.177,
+      "trimmed": false
+    },
+    {
+      "date": "2026-09-24",
+      "outlyingness": 12.362,
+      "trimmed": true
+    },
+    {
+      "date": "2026-09-25",
+      "outlyingness": 4.957,
+      "trimmed": false
+    },
+    {
+      "date": "2026-09-26",
+      "outlyingness": 3.424,
+      "trimmed": false
+    },
+    {
+      "date": "2026-09-27",
+      "outlyingness": 5.839,
+      "trimmed": false
+    },
+    {
+      "date": "2026-09-28",
+      "outlyingness": 2.647,
+      "trimmed": false
+    },
+    {
+      "date": "2026-09-29",
+      "outlyingness": 2.772,
+      "trimmed": false
+    },
+    {
+      "date": "2026-09-30",
+      "outlyingness": 3.954,
+      "trimmed": false
+    },
+    {
+      "date": "2026-10-01",
+      "outlyingness": 4.302,
+      "trimmed": false
+    },
+    {
+      "date": "2026-10-02",
+      "outlyingness": 4.152,
+      "trimmed": false
+    },
+    {
+      "date": "2026-10-03",
+      "outlyingness": 6.785,
+      "trimmed": true
+    },
+    {
+      "date": "2026-10-04",
+      "outlyingness": 3.064,
+      "trimmed": false
+    },
+    {
+      "date": "2026-10-05",
+      "outlyingness": 6.858,
+      "trimmed": true
+    },
+    {
+      "date": "2026-10-06",
+      "outlyingness": 3.486,
+      "trimmed": false
+    },
+    {
+      "date": "2026-10-07",
+      "outlyingness": 9.555,
+      "trimmed": true
+    }
+  ]
+}

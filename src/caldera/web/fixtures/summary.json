@@ -1,0 +1,64 @@
+{
+  "version": "0.1.0",
+  "latest_snapshot_utc": "2026-10-07T00:00:00Z",
+  "latest_date": "2026-10-07",
+  "window": 60,
+  "n_assets": 60,
+  "n_oos_days": 100,
+  "trtm_60d_vol_pct": 59.44,
+  "equal_weight_60d_vol_pct": 60.43,
+  "screened_crash_count": 15,
+  "selected_alpha_cv": 0.9,
+  "condition_number": 5.49,
+  "estimators": [
+    {
+      "estimator": "TRTM",
+      "latest_60d_vol_pct": 59.44,
+      "full_ann_vol_pct": 59.63,
+      "daily_turnover_pct": 8.8,
+      "net_return_pct": -33.48
+    },
+    {
+      "estimator": "LW-Qn",
+      "latest_60d_vol_pct": 61.33,
+      "full_ann_vol_pct": 59.74,
+      "daily_turnover_pct": 18.49,
+      "net_return_pct": -4.77
+    },
+    {
+      "estimator": "RTM-CWH",
+      "latest_60d_vol_pct": 65.59,
+      "full_ann_vol_pct": 63.04,
+      "daily_turnover_pct": 29.86,
+      "net_return_pct": -31.83
+    },
+    {
+      "estimator": "GMV-Tyler",
+      "latest_60d_vol_pct": 61.4,
+      "full_ann_vol_pct": 60.59,
+      "daily_turnover_pct": 12.44,
+      "net_return_pct": -17.18
+    },
+    {
+      "estimator": "MRCD",
+      "latest_60d_vol_pct": 61.59,
+      "full_ann_vol_pct": 61.67,
+      "daily_turnover_pct": 26.82,
+      "net_return_pct": -85.97
+    },
+    {
+      "estimator": "R-NL",
+      "latest_60d_vol_pct": 59.58,
+      "full_ann_vol_pct": 60.1,
+      "daily_turnover_pct": 2.14,
+      "net_return_pct": -26.2
+    },
+    {
+      "estimator": "1/N",
+      "latest_60d_vol_pct": 60.43,
+      "full_ann_vol_pct": 61.26,
+      "daily_turnover_pct": 1.24,
+      "net_return_pct": -30.73
+    }
+  ]
+}

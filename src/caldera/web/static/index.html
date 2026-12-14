@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>caldera — TRTM Portfolio Risk Monitor</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">caldera</span>
+        <span class="brand-sub">TRTM High-Dimensional Risk Monitor</span>
+      </div>
+      <div class="status-group">
+        <span class="pill ok" id="health-pill">LIVE</span>
+        <span class="meta" id="snapshot-date">UTC: --</span>
+      </div>
+    </header>
+
+    <section class="kpis">
+      <article class="card">
+        <div class="kpi-label">TRTM 60d Ann. Vol</div>
+        <div class="kpi-value accent" id="kpi-trtm-vol">--</div>
+        <div class="kpi-sub" id="kpi-vol-delta">vs 1/N: --</div>
+      </article>
+      <article class="card">
+        <div class="kpi-label">Flagged Crash Days</div>
+        <div class="kpi-value danger" id="kpi-crashes">--</div>
+        <div class="kpi-sub" id="kpi-window">60-day screening window</div>
+      </article>
+      <article class="card">
+        <div class="kpi-label">Selected &alpha;<sub>CV</sub></div>
+        <div class="kpi-value" id="kpi-alpha">--</div>
+        <div class="kpi-sub">3-fold GMV cross-validation</div>
+      </article>
+      <article class="card">
+        <div class="kpi-label">Condition Number &kappa;</div>
+        <div class="kpi-value" id="kpi-cond">--</div>
+        <div class="kpi-sub" id="kpi-assets">N = -- assets</div>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Rolling 60-Day Annualized GMV Volatility (%)</h2>
+        <div class="legend" id="rolling-legend"></div>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="rolling-chart"></canvas>
+        <div class="tooltip" id="rolling-tip" hidden></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Stahel–Donoho Outlyingness O<sub>t</sub>(Z) &amp; Trimmed Crash Flags</h2>
+        <div class="legend">
+          <span class="dot-item"><i class="dot" style="background:#f43f5e"></i>Trimmed (Crash)</span>
+          <span class="dot-item"><i class="dot" style="background:#475569"></i>Retained Core H*</span>
+        </div>
+      </div>
+      <div class="chart-wrap short">
+        <canvas id="outlyingness-chart"></canvas>
+        <div class="tooltip" id="out-tip" hidden></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Estimator Comparison</h2>
+        <span class="meta">Unconstrained GMV &middot; 10 bps turnover</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Estimator</th>
+              <th class="num">Latest 60d Vol (%)</th>
+              <th class="num">Full OOS Vol (%)</th>
+              <th class="num">Daily Turnover (%)</th>
+              <th class="num">Net Return (%)</th>
+            </tr>
+          </thead>
+          <tbody id="estimator-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
